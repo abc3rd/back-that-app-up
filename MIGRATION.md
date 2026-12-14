@@ -41,5 +41,26 @@
   Optional GEMINI_API_KEY / ANTHROPIC_API_KEY for AI search.
 - Tests: npm test 11/11 pass. Local build clean.
 
-## Deployment
-- (filled in after live verification)
+## Deployment (2026-12-13)
+- GitHub: base-2026-12-13 @ 4119aca (frozen), sovereign-2026-12-13
+  @ 8b9c21e, PR #2 merged to main 90b26ec.
+- Vercel: team cloud-connects, project back-that-app-up
+  (prj_8ufXbvEdYX8S12zpn2hUDQ16Nenu), git-linked abc3rd/back-that-app-up
+  main, framework vite, deployment protection off, env
+  VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY set (prod/preview/dev).
+  Production deployment dpl_5KSPigCkvVDEHCKoBa93wcctscQf READY.
+- Live: https://back-that-app-up.omegaui.com (domain attached in Vercel,
+  verified=true, wildcard DNS resolved — no IONOS record needed) and
+  https://back-that-app-up-cloud-connects.vercel.app. Routes /, /login,
+  /register, /moments, /settings, /about, /privacy, /terms, /contact,
+  /forgot-password, /reset-password, /onboarding, /oauth-consent,
+  /landing.html all verified 200 on both hosts.
+- Live bundle (45 files crawled incl. lazy chunks): 0 old-platform refs,
+  Supabase host present, magenta marker present.
+- /api/invoke-llm verified honest 503 until GEMINI_API_KEY /
+  ANTHROPIC_API_KEY is added to this Vercel project (compiled key ask).
+- Leftovers: legacy audio files (mp/private/...) not in export — old
+  moments' playback needs those files recovered; transcription,
+  Dropbox/Drive linking+upload, SendEmail, MFA management, MCP consent
+  are phase two; Google OAuth provider must be enabled in Supabase Auth
+  before the Google button works (password + magic link work without it).
