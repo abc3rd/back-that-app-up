@@ -5,7 +5,7 @@ import SettingSection from './SettingSection';
 import SettingRow from './SettingRow';
 import { useToast } from '@/components/ui/use-toast';
 import { useSettings } from '@/hooks/useSettings';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import { cn } from '@/lib/utils';
 import { getDropboxAccount, connectDropbox, disconnectDropbox } from '@/lib/preroll/cloud';
 import CloudOffloadButton from './CloudOffloadButton';
@@ -25,7 +25,7 @@ export default function CloudStorageSection() {
   const check = async () => setAccount(await getDropboxAccount());
 
   useEffect(() => {
-    base44.auth.isAuthenticated().then(async (ok) => {
+    sovereign.auth.isAuthenticated().then(async (ok) => {
       setAuthed(ok);
       if (ok) await check();
       setLoading(false);
@@ -55,7 +55,7 @@ export default function CloudStorageSection() {
       description="Keep captures on this device, or push them straight to your own cloud account"
     >
       {!authed ? (
-        <Button variant="secondary" onClick={() => base44.auth.redirectToLogin()}>Sign in to use cloud storage</Button>
+        <Button variant="secondary" onClick={() => sovereign.auth.redirectToLogin()}>Sign in to use cloud storage</Button>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-2">

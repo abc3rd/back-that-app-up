@@ -16,7 +16,7 @@ import { offloadToCloud, CLOUD_LABELS } from '@/lib/preroll/cloud';
 import { triggerTag } from '@/lib/preroll/triggers';
 import { transcribeLocalRecording } from '@/lib/preroll/transcribe';
 import { ensurePermission, showStatus, hideStatus } from '@/lib/preroll/statusNotification';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import { useToast } from '@/components/ui/use-toast';
 import { useSettings } from './useSettings';
 import { FEATURES } from '@/lib/entitlements';
@@ -84,8 +84,8 @@ export default function usePreRoll() {
   // Every capture becomes a moment tagged with how it was triggered (Manual
   // Button / Voice Command / Sound Spike), so the list can be scanned by type.
   const saveMoment = useCallback(async (rec) => {
-    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file: new File([rec.blob], rec.name, { type: 'audio/wav' }) });
-    return base44.entities.Moment.create({
+    const { file_uri } = await sovereign.integrations.Core.UploadPrivateFile({ file: new File([rec.blob], rec.name, { type: 'audio/wav' }) });
+    return sovereign.entities.Moment.create({
       name: rec.name,
       timestamp: rec.timestamp,
       trigger_type: rec.triggerType,
@@ -138,10 +138,10 @@ export default function usePreRoll() {
   // Reads the text back out of the audio already stored with a moment, so the
   // moment gets its transcript without a second upload of the same clip.
   const transcribeMomentAudio = useCallback(async (momentId) => {
-    const moment = await base44.entities.Moment.get(momentId);
+    const moment = await sovereign.entities.Moment.get(momentId);
     if (!moment?.audio_uri) throw new Error('Moment has no audio');
-    const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri, expires_in: 900 });
-    const res = await base44.functions.invoke('transcribeRecording', { audioUrl: signed_url });
+    const { signed_url } = await sovereign.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri, expires_in: 900 });
+    const res = await sovereign.functions.invoke('transcribeRecording', { audioUrl: signed_url });
     if (res.data?.error) throw new Error(res.data.error);
     return res.data?.transcript || '';
   }, []);
@@ -153,7 +153,7 @@ export default function usePreRoll() {
     try {
       const transcript = rec.momentId ? await transcribeMomentAudio(rec.momentId) : await transcribeLocalRecording(rec);
       await applyTranscript(rec.id, { transcript, transcriptStatus: 'done' });
-      if (rec.momentId) await base44.entities.Moment.update(rec.momentId, { transcript, status: 'done' });
+      if (rec.momentId) await sovereign.entities.Moment.update(rec.momentId, { transcript, status: 'done' });
     } catch {
       await applyTranscript(rec.id, { transcriptStatus: 'failed' });
     } finally {
@@ -223,7 +223,7 @@ export default function usePreRoll() {
       await saveRecording(rec);
       locallySaved = true;
       setLastSavedId(rec.id);
-      try { Promise.resolve(base44.analytics.track({ eventName: 'recording_saved' })).catch(() => {}); } catch { /* Keep saved clips usable if analytics fails. */ }
+      try { Promise.resolve(sovereign.analytics.track({ eventName: 'recording_saved' })).catch(() => {}); } catch { /* Keep saved clips usable if analytics fails. */ }
       if (!protectedCapture) await cleanupTemporary(maxAuto);
       if (effTempRetentionHours > 0) await cleanupTemporaryByAge(effTempRetentionHours);
       if (effMaxStorageBytes > 0) await cleanupByStorageLimit(effMaxStorageBytes);
@@ -378,7 +378,7 @@ export default function usePreRoll() {
     engineRef.current = engine;
     listeningRef.current = true;
     setListening(true);
-    try { Promise.resolve(base44.analytics.track({ eventName: 'detector_armed' })).catch(() => {}); } catch { /* Analytics must not block recording. */ }
+    try { Promise.resolve(sovereign.analytics.track({ eventName: 'detector_armed' })).catch(() => {}); } catch { /* Analytics must not block recording. */ }
     if (!silentRef.current) ensurePermission().then((ok) => ok && showStatus('Back That App Up! — Listening', 'Pre-roll capture is active.', soundRef.current));
     navigator.wakeLock?.request('screen').then((l) => { if (session === sessionRef.current && mountedRef.current) wakeRef.current = l; else l.release(); }).catch(() => {});
     if (voiceArmRef.current) { recWantedRef.current = true; startRec(); }

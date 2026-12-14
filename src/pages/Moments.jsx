@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import MomentItem from '@/components/btau/MomentItem';
 import PullToRefresh from '@/components/PullToRefresh';
 import ScreenHeader from '@/components/btau/ScreenHeader';
@@ -34,7 +34,7 @@ export default function Moments() {
     try {
       const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const query = { $or: [ { transcript: { $regex: esc, $options: 'i' } }, { description: { $regex: esc, $options: 'i' } } ] };
-      const res = await base44.entities.Moment.filter(query, { sort: '-created_date', limit: 50 });
+      const res = await sovereign.entities.Moment.filter(query, { sort: '-created_date', limit: 50 });
       if (seq !== searchSeq.current) return;
       setSearchResults(res.items || []);
     } catch (e) {
@@ -46,7 +46,7 @@ export default function Moments() {
 
   const load = useCallback(async () => {
     try {
-      const res = await base44.entities.Moment.filter({}, { sort: '-created_date', limit: 50 });
+      const res = await sovereign.entities.Moment.filter({}, { sort: '-created_date', limit: 50 });
       setMoments(res.items || []);
     } finally {
       setLoading(false);
@@ -55,7 +55,7 @@ export default function Moments() {
 
   useEffect(() => {
     load();
-    const unsubscribe = base44.entities.Moment.subscribe((event) => {
+    const unsubscribe = sovereign.entities.Moment.subscribe((event) => {
       const rec = event?.data;
       if (!rec?.id) return;
       setMoments((prev) => {
