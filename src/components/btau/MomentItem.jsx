@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { format } from 'date-fns';
 import { ChevronRight, Loader2, Pause, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import PlaybackSpeedControl from '@/components/btau/PlaybackSpeedControl';
 import TagEditor from '@/components/btau/TagEditor';
 import TriggerBadge from '@/components/btau/TriggerBadge';
@@ -21,7 +21,7 @@ export default function MomentItem({ moment }) {
     setTags(next);
     setSavingTags(true);
     try {
-      await base44.entities.Moment.update(moment.id, { tags: next });
+      await sovereign.entities.Moment.update(moment.id, { tags: next });
     } finally {
       setSavingTags(false);
     }
@@ -31,7 +31,7 @@ export default function MomentItem({ moment }) {
     if (signedUrl || signing) return signedUrl;
     setSigning(true);
     try {
-      const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri });
+      const { signed_url } = await sovereign.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri });
       setSignedUrl(signed_url);
       return signed_url;
     } finally {
