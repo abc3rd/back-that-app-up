@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { sovereign } from "@/api/sovereignClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,7 +23,7 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
+      await sovereign.auth.loginViaEmailPassword(email, password);
       window.location.href = returnTo;
     } catch (err) {
       setError(err.message || "Invalid email or password");
@@ -32,8 +32,21 @@ export default function Login() {
     }
   };
 
+  const [magicSent, setMagicSent] = useState(false);
+  const handleMagicLink = async () => {
+    setError("");
+    if (!email) { setError("Enter your email first, then tap magic link."); return; }
+    setLoading(true);
+    try {
+      await sovereign.auth.loginWithMagicLink(email);
+      setMagicSent(true);
+    } catch (err) {
+      setError(err.message || "Could not send magic link");
+    } finally { setLoading(false); }
+  };
+
   const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", returnTo);
+    sovereign.auth.loginWithProvider("google", returnTo);
   };
 
   return (
@@ -126,6 +139,12 @@ export default function Login() {
             "Log in"
           )}
         </Button>
+        <Button type="button" variant="outline" className="w-full h-12 font-medium" disabled={loading} onClick={handleMagicLink}>
+          Email me a magic link
+        </Button>
+        {magicSent && (
+          <p className="text-sm text-muted-foreground">Magic link sent — check your email and tap the link to sign in.</p>
+        )}
       </form>
     </AuthLayout>
   );
