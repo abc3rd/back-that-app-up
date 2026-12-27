@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/lib/AuthContext';
-import { sovereign } from '@/api/sovereignClient';
+import { base44 } from '@/api/base44Client';
 import SettingSection from './SettingSection';
 import { resetOnboarding } from '@/lib/deviceSetup';
 
@@ -19,9 +19,9 @@ export default function AccountSection() {
     setOpen(false);
     try {
       try {
-        await sovereign.functions.invoke('deleteUserAccount');
+        await base44.functions.invoke('deleteUserAccount');
       } catch (fnErr) {
-        if (typeof sovereign.auth.deleteAccount === 'function') await sovereign.auth.deleteAccount();
+        if (typeof base44.auth.deleteAccount === 'function') await base44.auth.deleteAccount();
         else throw fnErr;
       }
       logout(false);
