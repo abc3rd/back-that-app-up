@@ -2,7 +2,7 @@ import React from 'react';
 import ScreenHeader from '@/components/btau/ScreenHeader';
 import PublicFooter from '@/components/btau/PublicFooter';
 
-const EFFECTIVE_DATE = 'September 27, 2026';
+const EFFECTIVE_DATE = 'December 28, 2026';
 const COMPANY = 'Omega UI, LLC';
 const COMPANY_LOCATION = 'Edison';
 const CONTACT_EMAIL = 'contact@syncloudconnect.com';
@@ -69,12 +69,20 @@ export default function Privacy() {
           </p>
         </Section>
 
+        <Section title="Location">
+          <p>
+            If place tags are on and your phone allows it, the app saves where a clip was made. With Local-only off, that
+            position also goes to a lookup service (BigDataCloud) to get the town name. You can turn place tags off in
+            Settings.
+          </p>
+        </Section>
+
         <Section title="5. What we do not collect">
           <ul className="list-disc space-y-1 pl-5">
             <li>We do not sell your audio recordings or transcripts.</li>
             <li>We do not use your recordings to train AI models.</li>
             <li>We do not share your data with advertisers.</li>
-            <li>We do not track your location or contacts.</li>
+            <li>We do not collect your contacts.</li>
           </ul>
         </Section>
 
@@ -97,9 +105,9 @@ export default function Privacy() {
 
         <Section title="8. Your rights and data deletion">
           <p>
-            You can delete individual Moments at any time from the Moments screen. To delete all of your data and close your
-            account, use <strong>Delete Account</strong> in Settings — this permanently removes all of your saved Moments and
-            signs you out. You may also request deletion by contacting us at {CONTACT_EMAIL}.
+            To delete your data and close your account, use <strong>Delete Account</strong> in Settings. It opens{' '}
+            <a className="underline" href="https://syncloudconnect.info/policies/omega-ui/delete-account/" target="_blank" rel="noreferrer">our delete-account page</a>, where you ask us to delete your account and everything saved in it. We do that within 30 days. Clips on
+            your phone stay until you delete them there. You can also write to {CONTACT_EMAIL}.
           </p>
         </Section>
 
