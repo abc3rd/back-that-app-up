@@ -12,6 +12,9 @@ export default async function(req) {
     // Remove all Moment records owned by this user (service role bypasses RLS).
     await base44.asServiceRole.entities.Moment.deleteMany({ created_by_id: user.id });
 
+    // The login goes last, so a failure above leaves the account in place to try again.
+    await base44.asServiceRole.entities.User.delete(user.id);
+
     return Response.json({ ok: true });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
