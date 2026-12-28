@@ -2,10 +2,10 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
-import { sovereign } from '@/api/sovereignClient'
+import { base44 } from '@/api/base44Client'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <App />
 )
 
-sovereign.analytics.track({ eventName: 'app_opened' })
+base44.analytics.track({ eventName: 'app_opened' })

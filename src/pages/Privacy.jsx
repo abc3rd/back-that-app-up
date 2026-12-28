@@ -105,9 +105,10 @@ export default function Privacy() {
 
         <Section title="8. Your rights and data deletion">
           <p>
-            To delete your data and close your account, use <strong>Delete Account</strong> in Settings. It opens{' '}
-            <a className="underline" href="https://syncloudconnect.info/policies/omega-ui/delete-account/" target="_blank" rel="noreferrer">our delete-account page</a>, where you ask us to delete your account and everything saved in it. We do that within 30 days. Clips on
-            your phone stay until you delete them there. You can also write to {CONTACT_EMAIL}.
+            To delete your data and close your account, use <strong>Delete Account</strong> in Settings. It permanently
+            removes your saved Moments and your login. Clips on your phone stay until you delete them there. To ask about
+            audio you saved online, or to have us delete your account for you, use{' '}
+            <a className="underline" href="https://syncloudconnect.info/policies/omega-ui/delete-account/" target="_blank" rel="noreferrer">our delete-account page</a> or write to {CONTACT_EMAIL}.
           </p>
         </Section>
 

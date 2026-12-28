@@ -16,8 +16,8 @@ export const ResponsiveImage = React.forwardRef(
         className={cn("inline-block relative", className)}
         style={{ aspectRatio, ...style }}
         {...wrapperProps}
-        data-responsive-image=""
-        data-responsive-image-src={src}
+        data-base44-image=""
+        data-base44-image-src={src}
       >
         {/* Contain both image layers inside the padded content box without adding an edit target. */}
         <span data-source-location={undefined} className="block relative w-full h-full overflow-hidden">
