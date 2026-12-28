@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import { Loader2, Mic, Search, Sparkles } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { FEATURES } from '@/lib/entitlements';
@@ -33,7 +33,7 @@ export default function MomentSearch({ recordings, onHighlight }) {
         tags: r.tags || [],
         transcript: r.transcript || null,
       }));
-      const res = await base44.functions.invoke('searchMoments', { query: q, recordings: corpus });
+      const res = await sovereign.functions.invoke('searchMoments', { query: q, recordings: corpus });
       const data = res.data.result || { summary: 'No response.', matches: [] };
       const valid = (data.matches || [])
         .filter((m) => recordings.some((x) => x.id === m.id))

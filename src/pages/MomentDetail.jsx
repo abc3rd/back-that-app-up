@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { format } from 'date-fns';
 import { Loader2, Pause, Play } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { sovereign } from '@/api/sovereignClient';
 import ScreenHeader from '@/components/btau/ScreenHeader';
 import PlaybackSpeedControl from '@/components/btau/PlaybackSpeedControl';
 import TagEditor from '@/components/btau/TagEditor';
@@ -24,7 +24,7 @@ export default function MomentDetail() {
     let alive = true;
     (async () => {
       try {
-        const m = await base44.entities.Moment.get(id);
+        const m = await sovereign.entities.Moment.get(id);
         if (!alive) return;
         setMoment(m);
         setTags(Array.isArray(m?.tags) ? m.tags : []);
@@ -39,7 +39,7 @@ export default function MomentDetail() {
     if (signedUrl || signing || !moment?.audio_uri) return signedUrl;
     setSigning(true);
     try {
-      const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri });
+      const { signed_url } = await sovereign.integrations.Core.CreateFileSignedUrl({ file_uri: moment.audio_uri });
       setSignedUrl(signed_url);
       return signed_url;
     } finally {
@@ -62,7 +62,7 @@ export default function MomentDetail() {
     setTags(next);
     setSavingTags(true);
     try {
-      await base44.entities.Moment.update(moment.id, { tags: next });
+      await sovereign.entities.Moment.update(moment.id, { tags: next });
     } finally {
       setSavingTags(false);
     }

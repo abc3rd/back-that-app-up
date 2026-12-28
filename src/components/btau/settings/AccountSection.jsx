@@ -4,32 +4,13 @@ import {
   AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
   AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction,
 } from '@/components/ui/alert-dialog';
-import { useToast } from '@/components/ui/use-toast';
-import { useAuth } from '@/lib/AuthContext';
-import { base44 } from '@/api/base44Client';
 import SettingSection from './SettingSection';
 import { resetOnboarding } from '@/lib/deviceSetup';
 
-export default function AccountSection() {
-  const { toast } = useToast();
-  const { logout } = useAuth();
-  const [open, setOpen] = useState(false);
+const DELETE_PAGE = 'https://syncloudconnect.info/policies/omega-ui/delete-account/';
 
-  const confirmDelete = async () => {
-    setOpen(false);
-    try {
-      try {
-        await base44.functions.invoke('deleteUserAccount');
-      } catch (fnErr) {
-        if (typeof base44.auth.deleteAccount === 'function') await base44.auth.deleteAccount();
-        else throw fnErr;
-      }
-      logout(false);
-      window.location.href = '/login';
-    } catch (e) {
-      toast({ variant: 'destructive', title: 'Deletion failed', description: e?.message || 'Could not delete account. Please contact support.' });
-    }
-  };
+export default function AccountSection() {
+  const [open, setOpen] = useState(false);
 
   return (
     <SettingSection title="Account" description="Account and data controls">
@@ -51,7 +32,7 @@ export default function AccountSection() {
           <Trash2 className="h-4 w-4" />
           <h3 className="font-medium">Delete Account</h3>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">Permanently deletes all of your saved Moments and account data, then signs you out. Local captures in this browser are not affected.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Ask us to delete your account and everything saved in it. Local captures in this browser are not affected.</p>
         <AlertDialog open={open} onOpenChange={setOpen}>
           <AlertDialogTrigger asChild>
             <button className="mt-3 rounded-full bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground">Delete Account</button>
@@ -59,11 +40,11 @@ export default function AccountSection() {
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Delete your account?</AlertDialogTitle>
-              <AlertDialogDescription>This will permanently remove your account. You can't undo this. Local captures in this browser are not affected.</AlertDialogDescription>
+              <AlertDialogDescription>Ask us on our delete-account page, from the email address on your account. We delete your account and everything saved in it within 30 days. You can't undo this.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={confirmDelete}>Delete</AlertDialogAction>
+              <AlertDialogAction asChild><a href={DELETE_PAGE} target="_blank" rel="noreferrer">Open the page</a></AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
