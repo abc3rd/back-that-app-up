@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { PLAN, planHas, FEATURES } from '@/lib/entitlements';
 import { useAuth } from '@/lib/AuthContext';
+import { applyLocationDefaultOff } from '@/lib/locationDefault';
 
 const KEY = 'btau.settings.v1';
 const PLAN_KEY = 'btau.plan';
@@ -28,7 +29,7 @@ const DEFAULTS = {
   arcEnabled: false,
   localOnly: true,
   driveFolder: 'Back That App Up!',
-  locationTagging: true,
+  locationTagging: false,
   aiTranscription: true,
   autoListen: false,
   sound: false,
@@ -40,11 +41,12 @@ const DEFAULTS = {
 const load = () => {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
-    const merged = {
+    let merged = {
       ...DEFAULTS,
       ...parsed,
       customPhrases: Array.isArray(parsed.customPhrases) ? parsed.customPhrases : [],
     };
+    merged = applyLocationDefaultOff(merged, localStorage);
     // Transcription is now on out of the box. Apply that once for anyone who
     // already had settings saved before the change.
     if (localStorage.getItem(TRANSCRIPT_DEFAULT_KEY) !== '1') {
